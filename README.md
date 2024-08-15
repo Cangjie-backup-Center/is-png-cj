@@ -33,7 +33,7 @@
 ├── CHANGELOG
 ├── cjpm.toml
 ├── doc
-    └── readme-image
+|   └── readme-image
 |
 └── src
     ├── is_png.cj           # 核心代码

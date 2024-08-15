@@ -3,3 +3,4 @@
 /cov_output
 /reports
 /target
+*.cj.macrocall

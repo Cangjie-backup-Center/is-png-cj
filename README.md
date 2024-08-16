@@ -94,8 +94,6 @@ main() {
 
 本项目基于 MIT License，欢迎给我们提交PR，欢迎参与任何形式的贡献。
 
-本项目commiter：[@PermissionDog](https://gitcode.com/PermissionDog)
+本项目committer：[@PermissionDog](https://gitcode.com/PermissionDog)
 
-This project is supervised by [@zhangyin-gitcode](https://gitcode.com/zhangyin_gitcode) ([Microsoft Developer Technologies MVP](https://mvp.microsoft.com/zh-CN/MVP/profile/47ae1d7f-1cb4-ed11-b596-000d3a1ad36b?wt.mc_id=studentamb_401116)).
-
-![MVP_Logo_Horizontal_Preferred_Cyan300_RGB_300ppi.png](https://raw.gitcode.com/SIGCANGJIE/homepage/attachment/uploads/5269e881-5dd3-425c-980f-2a96e8361c4d/MVP_Logo_Horizontal_Preferred_Cyan300_RGB_300ppi.png 'MVP_Logo_Horizontal_Preferred_Cyan300_RGB_300ppi.png')
+This project is supervised by [@zhangyin-gitcode](https://gitcode.com/zhangyin_gitcode).

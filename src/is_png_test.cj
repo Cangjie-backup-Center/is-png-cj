@@ -1,4 +1,4 @@
-package is_png
+package is_png_cj
 
 import std.unittest.*
 import std.unittest.testmacro.*

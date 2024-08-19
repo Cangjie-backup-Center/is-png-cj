@@ -5,7 +5,7 @@
   compile-option = ""
   description = "nothing here"
   link-option = ""
-  name = "is_png"
+  name = "is_png_cj"
   output-type = "static"
   src-dir = ""
   target-dir = ""

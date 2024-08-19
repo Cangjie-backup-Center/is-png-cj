@@ -1,5 +1,5 @@
 <div align="center">
-<h1>is-png</h1>
+<h1>is-png-cj</h1>
 </div>
 
 <p align="center">

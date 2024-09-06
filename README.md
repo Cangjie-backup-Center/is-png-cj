@@ -32,9 +32,9 @@
 ├── LICENSE
 ├── CHANGELOG
 ├── cjpm.toml
+├── examples                # 示例代码
 ├── doc
 |   └── readme-image
-|
 └── src
     ├── is_png.cj           # 核心代码
     ├── is_png_test.cj      # 测试代码
@@ -43,12 +43,59 @@
 
 ### 2.2 接口说明
 
+#### 2.2.1 isPng(inputStream: InputStream)
+
+判断输入流是否为 PNG 文件。
+
+##### 参数
+
+- `inputStream`: 待判断的输入流。执行后该函数会对传入输入流进行读取，需要注意处理。
+
+##### 返回值
+
+- 如果是 PNG 文件则返回 `true`，否则返回 `false`。
+
+---
+
+#### 2.2.2 isPng(iter: Iterable<Byte>)
+
+判断输入流是否为 PNG 文件。
+
+##### 参数
+
+- `iter` (`Iterable<Byte>`): 待判断的 Iterable 实例。
+
+##### 返回值
+
+- 如果是 PNG 文件则返回 `true`，否则返回 `false`。
+
 ## <img alt="" src="./doc/readme-image/readme-icon-compile.png" style="display: inline-block;" width=3%/> 3 使用说明
 
-### 3.1 编译构建（Win/Linux/Mac）
+### 3.1 导入方式
 
-```shell
-cjpm build
+在 `cjpm.toml` 中的 `[dependencies]` 内添加如下内容：
+
+```toml
+is_png_cj = { git = "https://gitcode.com/Cangjie-TPC/is-png-cj" }
+```
+
+添加后 `cjpm.toml` 如下所示：
+
+```toml
+[dependencies]
+  is_png_cj = { git = "https://gitcode.com/PermissionDog/is-png-cj" }
+
+[package]
+  cjc-version = "0.54.3"
+  compile-option = ""
+  description = "nothing here"
+  link-option = ""
+  name = "your_package_name_here"
+  output-type = "executable"
+  src-dir = ""
+  target-dir = ""
+  version = "1.0.0"
+  package-configuration = {}
 ```
 
 ### 3.2 功能示例

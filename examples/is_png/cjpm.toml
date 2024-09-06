@@ -1,0 +1,14 @@
+[dependencies]
+  is_png_cj = { git = "https://gitcode.com/PermissionDog/is-png-cj" }
+
+[package]
+  cjc-version = "0.54.3"
+  compile-option = ""
+  description = "nothing here"
+  link-option = ""
+  name = "is_png"
+  output-type = "executable"
+  src-dir = ""
+  target-dir = ""
+  version = "1.0.0"
+  package-configuration = {}

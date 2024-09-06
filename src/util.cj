@@ -21,13 +21,15 @@ protected func startsWith(input: InputStream, target: Array<Byte>): Bool {
    true
 }
 
-protected func startsWith(src: Array<Byte>, target: Array<Byte>): Bool {
-    if (src.size < target.size) {
-        return false
-    }
+protected func startsWith(src: Iterable<Byte>, target: Array<Byte>): Bool {
+    let iterator = src.iterator()
 
     for (i in 0..target.size) {
-        if (src[i] != target[i]) {
+        if (let Some(next) <- iterator.next()) {
+            if (next != target[i]) {
+                return false
+            }
+        } else {
             return false
         }
     }

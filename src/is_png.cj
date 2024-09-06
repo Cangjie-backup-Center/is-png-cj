@@ -11,7 +11,7 @@ public func isPng(inputstream: InputStream): Bool {
     startsWith(inputstream, MAGIC_NUMBER_PNG)
 }
 
-public func isPng(arr: Array<Byte>): Bool {
+public func isPng(arr: Iterable<Byte>): Bool {
     startsWith(arr, MAGIC_NUMBER_PNG)
 }
 

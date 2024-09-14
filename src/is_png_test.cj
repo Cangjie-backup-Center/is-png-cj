@@ -17,10 +17,10 @@ extend Array<Byte> {
 class TestInputStream {
     @TestCase
     func isPng_valid() {
-        @Assert(isPng(Array<Byte>([
-            0x89, 0x50, 0x4E, 0x47,
-            0x0D, 0x0A, 0x1A, 0x0A
-        ]).toInputStream()))
+        @Assert(isPng([
+            0x89u8, 0x50u8, 0x4Eu8, 0x47u8,
+            0x0Du8, 0x0Au8, 0x1Au8, 0x0Au8
+        ].toInputStream()))
         @Assert(isPng(fromBase64String(
             "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAAFiUAABYlAUlSJPAAAAANSURBVBhXY/i5cct/AAhjA162NVWRAAAAAElFTkSuQmCC"
         ).getOrThrow().toInputStream()))
@@ -28,14 +28,14 @@ class TestInputStream {
 
     @TestCase
     func isPng_invalid() {
-        @Assert(isPng(Array<Byte>([]).toInputStream()), false)
-        @Assert(isPng(Array<Byte>([
-            0x89, 0x50, 0x4E, 0x47
-        ]).toInputStream()), false)
-        @Assert(isPng(Array<Byte>([
-            0x89, 0x50, 0x4E, 0x47,
-            0x0D, 0x0A, 0x1A, 0x00
-        ]).toInputStream()), false)
+        @Assert(isPng(Array<Byte>().toInputStream()), false)
+        @Assert(isPng([
+            0x89u8, 0x50u8, 0x4Eu8, 0x47u8
+        ].toInputStream()), false)
+        @Assert(isPng([
+            0x89u8, 0x50u8, 0x4Eu8, 0x47u8,
+            0x0Du8, 0x0Au8, 0x1Au8, 0x00u8
+        ].toInputStream()), false)
     }
 }
 
@@ -43,10 +43,10 @@ class TestInputStream {
 class TestByteArray {
     @TestCase
     func isPng_valid() {
-        @Assert(isPng(Array<Byte>([
-            0x89, 0x50, 0x4E, 0x47,
-            0x0D, 0x0A, 0x1A, 0x0A
-        ])))
+        @Assert(isPng([
+            0x89u8, 0x50u8, 0x4Eu8, 0x47u8,
+            0x0Du8, 0x0Au8, 0x1Au8, 0x0Au8
+        ]))
         @Assert(isPng(fromBase64String(
             "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAAFiUAABYlAUlSJPAAAAANSURBVBhXY/i5cct/AAhjA162NVWRAAAAAElFTkSuQmCC"
         ).getOrThrow()))
@@ -54,13 +54,13 @@ class TestByteArray {
 
     @TestCase
     func isPng_invalid() {
-        @Assert(isPng(Array<Byte>([])), false)
-        @Assert(isPng(Array<Byte>([
-            0x89, 0x50, 0x4E, 0x47
-        ])), false)
-        @Assert(isPng(Array<Byte>([
-            0x89, 0x50, 0x4E, 0x47,
-            0x0D, 0x0A, 0x1A, 0x00
-        ])), false)
+        @Assert(isPng([]), false)
+        @Assert(isPng([
+            0x89u8, 0x50u8, 0x4Eu8, 0x47u8
+        ]), false)
+        @Assert(isPng([
+            0x89u8, 0x50u8, 0x4Eu8, 0x47u8,
+            0x0Du8, 0x0Au8, 0x1Au8, 0x00u8
+        ]), false)
     }
 }

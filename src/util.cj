@@ -3,7 +3,7 @@ package is_png_cj
 import std.io.*
 
 protected func startsWith(input: InputStream, target: Array<Byte>): Bool {
-    let buf = Array<Byte>(target.size, item: 0)
+    let buf = Array<Byte>(target.size, repeat: 0)
     var pos = 0
     while (pos < target.size) {
         let n = input.read(buf)

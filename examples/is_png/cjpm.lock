@@ -1,4 +1,0 @@
-version = 0
-
-[requires]
-  is_png_cj = {commitId = "b3ce30d1fdd787536a8d66d251ca1d28703b6bf1", git = "https://gitcode.com/PermissionDog/is-png-cj"}

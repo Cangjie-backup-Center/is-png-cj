@@ -8,7 +8,6 @@ protected func startsWith(input: InputStream, target: Array<Byte>): Bool {
     while (pos < target.size) {
         let n = input.read(buf)
         if (n == 0) {
-            println("end?")
             return false
         }
         for (i in 0..n) {

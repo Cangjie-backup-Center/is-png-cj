@@ -2,9 +2,9 @@ package is_png_cj
 
 import std.io.*
 
-private let MAGIC_NUMBER_PNG: Array<Byte> = [
-    0x89, 0x50, 0x4E, 0x47,
-    0x0D, 0x0A, 0x1A, 0x0A
+private let MAGIC_NUMBER_PNG: Pattern = [
+    ByteMatch(0x89), ByteMatch(0x50), ByteMatch(0x4E), ByteMatch(0x47),
+    ByteMatch(0x0D), ByteMatch(0x0A), ByteMatch(0x1A), ByteMatch(0x0A)
 ]
 
 /**
@@ -13,7 +13,7 @@ private let MAGIC_NUMBER_PNG: Array<Byte> = [
  * @return 如果是 PNG 文件则返回 true，否则返回 false
  */
 public func isPng(inputStream: InputStream): Bool {
-    startsWith(inputStream, MAGIC_NUMBER_PNG)
+    return startsWith(inputStream, MAGIC_NUMBER_PNG)
 }
 
 /**
@@ -22,6 +22,5 @@ public func isPng(inputStream: InputStream): Bool {
  * @return 如果是 PNG 文件则返回 true，否则返回 false
  */
 public func isPng(iter: Iterable<Byte>): Bool {
-    startsWith(iter, MAGIC_NUMBER_PNG)
+    return startsWith(iter, MAGIC_NUMBER_PNG)
 }
-

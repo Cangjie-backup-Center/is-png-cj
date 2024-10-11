@@ -9,12 +9,12 @@ extend Array<Byte> {
     func toInputStream(): InputStream {
         let r = ByteArrayStream()
         r.write(this)
-        r
+        return r
     }
 }
 
 @Test
-class TestInputStream {
+class InputStreamTest {
     @TestCase
     func isPng_valid() {
         @Assert(isPng([
@@ -40,7 +40,7 @@ class TestInputStream {
 }
 
 @Test
-class TestByteArray {
+class ByteArrayTest {
     @TestCase
     func isPng_valid() {
         @Assert(isPng([

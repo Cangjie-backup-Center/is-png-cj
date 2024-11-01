@@ -7,71 +7,60 @@
 <img alt="" src="https://img.shields.io/badge/cjc-v0.55.3-brightgreen" style="display: inline-block;" />
 <img alt="" src="https://img.shields.io/badge/cjcov-100.0%25-brightgreen" style="display: inline-block;" />
 <img alt="" src="https://img.shields.io/badge/state-孵化-brightgreen" style="display: inline-block;" />
-<img alt="" src="https://img.shields.io/badge/domain-HOS/Cloud-brightgreen" style="display: inline-block;" />
+<img alt="" src="https://img.shields.io/badge/domain-Cloud-brightgreen" style="display: inline-block;" />
 </p>
 
-## <img alt="" src="./doc/readme-image/readme-icon-introduction.png" style="display: inline-block;" width=3%/> 1 介绍
+## 介绍
 
-### 1.1 项目特性
+is_png_cj 提供了判断文件或字节流是否为图片的功能。
 
-1. 判断文件类型是否为 PNG 图片。
-2. 支持输入流与字节数组。
+### 项目特性
 
+- 支持对流和字节数组进行判断。
+- 使用魔数进行判断。
 
-### 1.2 项目计划
+### 项目计划
 
 1. 2024 年 9 月发布 0.1.0 版本。
+2. 对项目进行后续维护。
 
-## <img alt="" src="./doc/readme-image/readme-icon-framework.png" style="display: inline-block;" width=3%/> 2 架构
+## 项目架构
 
-### 2.1 项目结构
+本项目提供了 `isPng` 函数判断文件是否为 PNG 图片。
+
+### 源码目录
 
 ```shell
 .
-├── README.md
-├── LICENSE
-├── CHANGELOG
-├── cjpm.toml
-├── examples                # 示例代码
-├── doc
-|   └── readme-image
-└── src
-    ├── is_png.cj           # 核心代码
-    ├── is_png_test.cj      # 测试代码
-    └── util.cj             # 工具代码
+├── README.md             # 整体介绍
+├── examples              # 示例项目目录
+└── src                   # 源码目录
+    ├── util.cj           # 封装了文件判断的工具代码
+    ├── is_png_test.cj    # 单元测试
+    └── is_png.cj         # 核心代码
 ```
 
-### 2.2 接口说明
+### 接口说明
 
-#### 2.2.1 isPng(inputStream: InputStream)
+```cangjie
+/**
+ * 判断输入流是否为 PNG 文件
+ * @param inputStream 待判断的输入流。执行后该函数会对传入输入流进行读取，需要注意处理。
+ * @return 如果是 PNG 文件则返回 true，否则返回 false
+ */
+public func isPng(inputStream: InputStream): Bool
 
-判断输入流是否为 PNG 文件。
+/**
+ * 判断输入流是否为 PNG 文件
+ * @param iter 待判断的 Iterable 实例
+ * @return 如果是 PNG 文件则返回 true，否则返回 false
+ */
+public func isPng(iter: Iterable<Byte>): Bool 
 
-##### 参数
+```
 
-- `inputStream`: 待判断的输入流。执行后该函数会对传入输入流进行读取，需要注意处理。
-
-##### 返回值
-
-- 如果是 PNG 文件则返回 `true`，否则返回 `false`。
-
----
-
-#### 2.2.2 isPng(iter: Iterable<Byte>)
-
-判断输入流是否为 PNG 文件。
-
-##### 参数
-
-- `iter` (`Iterable<Byte>`): 待判断的 Iterable 实例。
-
-##### 返回值
-
-- 如果是 PNG 文件则返回 `true`，否则返回 `false`。
-
-## <img alt="" src="./doc/readme-image/readme-icon-compile.png" style="display: inline-block;" width=3%/> 3 使用说明
-
-### 3.1 导入方式
+## 使用说明
+### 引入依赖
 
 在 `cjpm.toml` 中的 `[dependencies]` 内添加如下内容：
 
@@ -98,9 +87,15 @@ is_png_cj = { git = "https://gitcode.com/Cangjie-TPC/is-png-cj" }
   package-configuration = {}
 ```
 
-### 3.2 功能示例
+### 功能示例
 
-#### 3.2.1 判断文件是否为 PNG
+#### 判断文件是否为 PNG 功能示例
+
+功能示例描述:
+
+读取一个本地文件，并判断其是否为 PNG 图片。
+
+示例代码如下：
 ```cangjie
 import is_png
 import std.io.*
@@ -117,7 +112,20 @@ main() {
 }
 ```
 
-#### 3.2.2 判断字节数组是否为 PNG
+执行结果如下：
+
+```
+该文件是 PNG 格式
+```
+
+#### 判断字节数组是否为 PNG 功能示例
+
+功能示例描述:
+
+从 Base64 编码获取一个字节数组，并判断其是否为 PNG 图片。
+
+示例代码如下：
+
 ```cangjie
 import is_png
 import std.io.*
@@ -135,12 +143,25 @@ main() {
 }
 ```
 
-## <img alt="" src="./doc/readme-image/readme-icon-contribute.png" style="display: inline-block;" width=3%/> 4 参与贡献
+执行结果如下：
 
-本项目由 [SIGCANGJIE / 仓颉兴趣组](https://gitcode.com/SIGCANGJIE) 实现并维护。技术支持和意见反馈请提Issue。
+```
+该文件是 PNG 格式
+```
 
-本项目基于 MIT License，欢迎给我们提交PR，欢迎参与任何形式的贡献。
+## 约束与限制
+
+无
+
+## 开源协议
+[MIT License](LICENSE)
+
+## 参与贡献
+
+欢迎给我们提交PR，欢迎给我们提交Issue，欢迎参与任何形式的贡献。
 
 本项目committer：[@PermissionDog](https://gitcode.com/PermissionDog)
+
+本项目由 [SIGCANGJIE / 仓颉兴趣组](https://gitcode.com/SIGCANGJIE) 实现并维护。技术支持和意见反馈请提Issue。
 
 This project is supervised by [@zhangyin-gitcode](https://gitcode.com/zhangyin_gitcode).

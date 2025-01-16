@@ -7,7 +7,7 @@ import encoding.base64.*
 
 extend Array<Byte> {
     func toInputStream(): InputStream {
-        let r = ByteArrayStream()
+        let r = ByteBuffer()
         r.write(this)
         return r
     }

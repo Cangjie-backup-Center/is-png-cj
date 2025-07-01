@@ -3,7 +3,7 @@ package is_png_cj
 import std.unittest.*
 import std.unittest.testmacro.*
 import std.io.*
-import encoding.base64.*
+import stdx.encoding.base64.*
 
 extend Array<Byte> {
     func toInputStream(): InputStream {
